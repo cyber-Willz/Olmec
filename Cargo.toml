@@ -1,0 +1,40 @@
+[package]
+name = "aios"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.85"
+description = "AI Operating System: HilbNet sheaf GNN + NexGraph knowledge graph + NexCortex evidence triage + LLM agents + long-term memory + human-in-the-loop governance, behind one kernel"
+license = "MIT"
+
+[lib]
+name = "aios"
+path = "src/lib.rs"
+
+[[bin]]
+name = "aios"
+path = "src/bin/aios.rs"
+
+[dependencies]
+# Unmodified vendored sources from the uploaded archives.
+nexgraph = { path = "vendor/nexgraph", default-features = false, features = ["spectral", "crypto"] }
+hilbnet = { path = "vendor/hilbnet" }
+# NexCortex: NexGraph -> spectral/diffusion features -> connectome-RNN working memory -> explanation -> human decision.
+# Vendored from the NexCortex archive; only its manifest is adapted (see vendor/nexcortex/Cargo.toml).
+nexcortex = { path = "vendor/nexcortex" }
+anyhow = "1"
+rand = "0.8"
+# Optional hosted-LLM backend (Anthropic Messages API).
+ureq = { version = "2", features = ["json"], optional = true }
+serde_json = { version = "1", optional = true }
+
+[features]
+default = []
+http-llm = ["dep:ureq", "dep:serde_json"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[profile.test]
+opt-level = 2
