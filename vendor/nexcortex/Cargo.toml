@@ -1,0 +1,35 @@
+[package]
+name = "nexcortex"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "NexGraph (persistent knowledge) -> spectral/diffusion features -> connectome RNN (working memory) -> LLM explanation -> human decision maker"
+license = "MIT"
+
+# Vendored into AIOS. The ONLY change from the upstream manifest (kept as Cargo.toml.orig) is the dependency
+# wiring: the sibling crates are the copies already vendored next to this one, and the Burn-based local-LLM
+# stage (feature `llm`: nexgen-llm + burn-ndarray + rand) is not vendored. Source files are byte-identical;
+# the `#[cfg(feature = "llm")]` blocks simply stay compiled out. The Claude/template explainers are unaffected.
+
+[lib]
+name = "nexcortex"
+
+[[bin]]
+name = "nexcortex"
+path = "src/bin/nexcortex.rs"
+
+[dependencies]
+nexgraph = { path = "../nexgraph", default-features = false, features = ["spectral", "nonbacktracking"] }
+human_connectome_rnn = { path = "../human_connectome_rnn" }
+anyhow = "1"
+serde_json = "1"
+
+[features]
+default = []
+
+[lints.rust]
+unexpected_cfgs = { level = "allow", check-cfg = ['cfg(feature, values("llm"))'] }
+
+[dev-dependencies]
+memmap2 = "0.9"
+libc = "0.2"
