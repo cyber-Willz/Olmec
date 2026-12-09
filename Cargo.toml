@@ -4,7 +4,7 @@ version = "0.3.0"
 edition = "2021"
 rust-version = "1.85"
 description = "AI Operating System: HilbNet sheaf GNN + NexGraph knowledge graph + NexCortex evidence triage + LLM agents + long-term memory + human-in-the-loop governance, behind one kernel"
-license = "MIT"
+license = "AGPL-3.0-or-later"
 
 [lib]
 name = "aios"
